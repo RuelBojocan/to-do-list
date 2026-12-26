@@ -5,7 +5,7 @@ let storage = JSON.parse(localStorage.getItem('data')) || [];
 
 storage.forEach(element => {
     const item = `<div class="content">
-                    <div id="item" contenteditable="true">${element}</div>
+                    <div id="item">${element}</div>
                     <button id="edit" onclick="update(event)">edit</button>
                     <button id="check" style="display:none;">check</button>
                     <button id="del" onclick="del(event)">delete</button>
@@ -17,17 +17,17 @@ storage.forEach(element => {
 
 function save() {
     let listTask = document.getElementById("listTask");
-    if (listTask.textContent) {
-        storage.push(listTask.textContent);
+    if (listTask.innerText) {
+        storage.push(listTask.innerText);
         const item = `<div class="content">
-                <div id="item" contenteditable="true">${listTask.textContent}</div>
+                <div id="item">${listTask.innerText}</div>
                 <button id="edit" onclick="update(event)">edit</button>
                 <button id="check" style="display:none;">check</button>
                 <button id="del" onclick="del(event)">delete</button>
             </div>`;
 
         listSection.innerHTML += item;
-        listTask.textContent = "";
+        listTask.innerText = "";
     }
     else {
         listTask.focus();
@@ -63,7 +63,7 @@ function update(event) {
         check.style.display = "none";
 
 
-        storage[index] = item.textContent;
+        storage[index] = item.innerText;
         saveStorage();
     };
 }

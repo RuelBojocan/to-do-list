@@ -23,9 +23,9 @@ body{
     padding: clamp(7px, 2vw, 30px);
     display: flex;
     flex-direction: column;
-    background: rgba(42, 42, 129, 0.192);
-    border-radius: clamp(5px, 2vw, 10px);
-    box-shadow: 2px 5px 5px black;
+    background: rgba(25, 25, 112, 0.25);
+    border-radius: 6px;
+    box-shadow: 0 5px 12px rgba(5, 10, 65, 0.35);
 }
 
 #section #listingSection{
@@ -38,20 +38,27 @@ body{
 }
 
 #section #listingSection h1{
-    font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+    font-size: clamp(2rem, 3vw + 1rem, 3rem);
+    font-weight: 650;
+    color: rgb(245, 245, 255);
 }
 
 #section #listingSection #listTask{
     text-align: left;
     padding: clamp(5px, 2vw, 15px);
-    font-size: clamp(1rem, 1vw + 0.5rem, 1.5rem);
+    font-size: clamp(1rem, 1vw + 0.4rem, 1.3rem);
+    font-weight: 400;
+    border: 1px solid rgb(105, 120, 220);
+    background: rgba(20, 30, 120, 0.22);
+    color: white;
+    border-radius: 3px;
 }
 
 #section #listingSection #listTask:empty::before {
     content: attr(data-placeholder);
-    color: #888;
-    pointer-events: none; /* Lets clicks pass straight through to focus the div */
-    display: block; /* Ensures proper alignment inside flex/block containers */
+    color: rgb(190, 200, 240);
+    pointer-events: none;
+    display: block;
 }
 
 #section #listingSection #buttonSection{
@@ -62,6 +69,20 @@ body{
 #section #listingSection #buttonSection .clickable{
     flex: 1 1 auto;
     height: 30px;
+    border: none;
+    background: rgb(65, 85, 185);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 3px;
+}
+
+#section #listingSection #buttonSection #save{
+    background: rgb(65, 95, 190);
+}
+
+#section #listingSection #buttonSection #clear{
+    background: rgb(45, 55, 135);
 }
 
 #section #listSection{
@@ -72,8 +93,9 @@ body{
     gap: clamp(2px, 2vw, 10px);
     overflow-y: auto;
     padding: clamp(2px, 2vw, 5px);
-    background: rgba(42, 42, 129, 0.192);
-    box-shadow: inset 1px 1px 5px rgba(40, 40, 41, 0.726);
+    background: rgba(15, 25, 110, 0.22);
+    box-shadow: inset 0 1px 4px rgba(10, 15, 70, 0.3);
+    border-radius: 4px;
 }
 
 #section #listSection .content{
@@ -82,16 +104,29 @@ body{
     display: flex;
     flex-wrap: wrap;
     gap: clamp(3px, 1vw, 5px);
+    background: rgba(110, 125, 210, 0.2);
+    color: rgb(245, 245, 255);
+    border-radius: 2px;
+    padding: 5px;
 }
 
 #section #listSection .content #item{
     flex: 1 1 auto;
-    white-space: pre-wrap; /* Keeps Tab indentation while wrapping to new lines */
+    white-space: pre-wrap;
     overflow-wrap: break-word;
+    color: rgb(245, 245, 255);
+    font-size: clamp(0.9rem, 1vw + 0.4rem, 1.1rem);
+    font-weight: 400;
 }
 
 #section #listSection .content button{
     flex: 1 1 auto;
     max-height: 30px;
     max-width: 60px;
+    background: rgb(55, 70, 155);
+    color: white;
+    border: none;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    font-weight: 600;
 }
