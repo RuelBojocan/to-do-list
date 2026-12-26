@@ -1,0 +1,97 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    padding: clamp(7px, 2vw, 30px);
+    background: radial-gradient(circle, rgb(150, 150, 236) 5%, rgb(19, 21, 187));
+}
+
+#section{
+    flex: 1 1 auto;
+    max-width: 1000px;
+    height: 70vh;
+    min-height: 300px;
+    gap: clamp(2px, 2vw, 10px);
+    padding: clamp(7px, 2vw, 30px);
+    display: flex;
+    flex-direction: column;
+    background: rgba(42, 42, 129, 0.192);
+    border-radius: clamp(5px, 2vw, 10px);
+    box-shadow: 2px 5px 5px black;
+}
+
+#section #listingSection{
+    flex: 1 1 auto;
+    max-height: fit-content;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2px, 2vw, 10px);
+}
+
+#section #listingSection h1{
+    font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+}
+
+#section #listingSection #listTask{
+    text-align: left;
+    padding: clamp(5px, 2vw, 15px);
+    font-size: clamp(1rem, 1vw + 0.5rem, 1.5rem);
+}
+
+#section #listingSection #listTask:empty::before {
+    content: attr(data-placeholder);
+    color: #888;
+    pointer-events: none; /* Lets clicks pass straight through to focus the div */
+    display: block; /* Ensures proper alignment inside flex/block containers */
+}
+
+#section #listingSection #buttonSection{
+    display: flex;
+    gap: clamp(2px, 2vw, 10px);
+}
+
+#section #listingSection #buttonSection .clickable{
+    flex: 1 1 auto;
+    height: 30px;
+}
+
+#section #listSection{
+    flex: 1 1 auto;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2px, 2vw, 10px);
+    overflow-y: auto;
+    padding: clamp(2px, 2vw, 5px);
+    background: rgba(42, 42, 129, 0.192);
+    box-shadow: inset 1px 1px 5px rgba(40, 40, 41, 0.726);
+}
+
+#section #listSection .content{
+    flex: 0 0 auto;
+    min-height: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(3px, 1vw, 5px);
+}
+
+#section #listSection .content #item{
+    flex: 1 1 auto;
+    white-space: pre-wrap; /* Keeps Tab indentation while wrapping to new lines */
+    overflow-wrap: break-word;
+}
+
+#section #listSection .content button{
+    flex: 1 1 auto;
+    max-height: 30px;
+    max-width: 60px;
+}
