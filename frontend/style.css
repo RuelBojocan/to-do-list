@@ -102,7 +102,7 @@ body{
     flex: 0 0 auto;
     min-height: 30px;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: clamp(3px, 1vw, 5px);
     background: rgba(110, 125, 210, 0.2);
     color: rgb(245, 245, 255);
@@ -111,19 +111,21 @@ body{
 }
 
 #section #listSection .content #item{
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    min-width: 0;
     white-space: pre-wrap;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
     color: rgb(245, 245, 255);
     font-size: clamp(0.9rem, 1vw + 0.4rem, 1.1rem);
     font-weight: 400;
 }
 
 #section #listSection .content #dateTime{
-    flex: 1 1 auto;
+    flex: 0 0 65px;
     display: flex;
     flex-direction: column;
     max-height: 30px;
+    min-width: 65px;
     max-width: 65px;
     color: rgb(71, 70, 70);
     font-weight: 100;
@@ -133,8 +135,9 @@ body{
 }
 
 #section #listSection .content button{
-    flex: 1 1 auto;
+    flex: 0 0 60px;
     max-height: 30px;
+    min-width: 60px;
     max-width: 60px;
     background: rgb(55, 70, 155);
     color: white;
