@@ -119,6 +119,19 @@ body{
     font-weight: 400;
 }
 
+#section #listSection .content #dateTime{
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    max-height: 30px;
+    max-width: 65px;
+    color: rgb(71, 70, 70);
+    font-weight: 100;
+    overflow: hidden;
+    gap: 0;
+    font-size:smaller;
+}
+
 #section #listSection .content button{
     flex: 1 1 auto;
     max-height: 30px;

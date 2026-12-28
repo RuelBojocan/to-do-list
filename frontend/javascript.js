@@ -1,32 +1,41 @@
 const listSection = document.querySelector("#listSection");
+const now = new Date();
 
 let storage = JSON.parse(localStorage.getItem('data')) || [];
 
 
 storage.forEach(element => {
+    generator(element);
+});
+
+function generator(element){
     const item = `<div class="content">
-                    <div id="item">${element}</div>
+                    <div id="item">${element.task}</div>
+                    <div id="dateTime">
+                        <p>${element.date}</p>
+                        <p>${element.time}</p>
+                    </div>
                     <button id="edit" onclick="update(event)">edit</button>
                     <button id="check" style="display:none;">check</button>
                     <button id="del" onclick="del(event)">delete</button>
                 </div>`;
-                
-    listSection.innerHTML += item;
-});
 
+    listSection.innerHTML += item;
+}
 
 function save() {
     let listTask = document.getElementById("listTask");
-    if (listTask.innerText) {
-        storage.push(listTask.innerText);
-        const item = `<div class="content">
-                <div id="item">${listTask.innerText}</div>
-                <button id="edit" onclick="update(event)">edit</button>
-                <button id="check" style="display:none;">check</button>
-                <button id="del" onclick="del(event)">delete</button>
-            </div>`;
 
-        listSection.innerHTML += item;
+    if (listTask.innerText) {
+        const saveVal = {
+            task: listTask.innerText,
+            date: now.toLocaleDateString("en-GB"),
+            time: now.toLocaleTimeString("en-GB")
+        };
+
+        storage.push(saveVal);
+        
+        generator(saveVal);
         listTask.innerText = "";
     }
     else {
@@ -38,6 +47,7 @@ function save() {
 }
 
 function clearStorage() {
+    storage = [];
     localStorage.clear();
     listSection.innerHTML = "";
 }
@@ -63,7 +73,11 @@ function update(event) {
         check.style.display = "none";
 
 
-        storage[index] = item.innerText;
+        storage[index] = {
+            task: item.innerText,
+            date: now.toLocaleDateString("en-GB"),
+            time: now.toLocaleTimeString("en-GB")
+        };
         saveStorage();
     };
 }
